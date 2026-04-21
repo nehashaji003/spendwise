@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SpendWise</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        form input, form select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #2c7be5;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>💸 SpendWise</h1>
+
+        <!-- Add Expense -->
+        <div class="card">
+            <h2>Add Expense</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Add Expense</button>
+            </form>
+        </div>
+
+        <!-- Expense List -->
+        <div class="card">
+            <h2>Your Expenses</h2>
+          <h3>Total: ₹{{ total }}</h3>
+            {% for expense in expenses %}
+                <div class="expense-item">
+                    <div>
+                        <strong>{{ expense.title }}</strong><br>
+                        <small>{{ expense.category }}</small>
+                    </div>
+                    <div class="amount">₹{{ expense.amount }}</div>
+                </div>
+            {% empty %}
+                <p class="empty">No expenses added yet</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
